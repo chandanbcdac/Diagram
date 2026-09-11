@@ -1,0 +1,609 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UML class diagram of the Core::Network allocator and arbiter hierarchies in the NoC Simulator, with every data member, member function, and relationship.">
+<style>
+:root{color-scheme:light dark}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Allocator &amp; Arbiter Class Map</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#e9edf1;
+  --sheet:#f7f9fb;
+  --grid:#dde4ea;
+  --box:#ffffff;
+  --ink:#101820;
+  --ink-2:#4c5a68;
+  --ink-3:#7d8b99;
+  --rule:#aeb9c5;
+  --wire:#7f8f9e;
+  --alloc:#1b5a94;   --alloc-bg:#e3ecf6;
+  --arb:#0f6b5c;     --arb-bg:#dcefe9;
+  --client:#6a5686;  --client-bg:#ece7f4;
+  --pure:#a33224;
+  --shadow:0 1px 0 rgba(16,24,32,.06), 0 6px 18px -12px rgba(16,24,32,.34);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0b1015;
+    --sheet:#111a21;
+    --grid:#1a242c;
+    --box:#18212a;
+    --ink:#e0e8ef;
+    --ink-2:#9fb0bf;
+    --ink-3:#6d7e8d;
+    --rule:#2f3e4a;
+    --wire:#5f7284;
+    --alloc:#6fb4ee;  --alloc-bg:#152836;
+    --arb:#4ecaae;    --arb-bg:#0f2b28;
+    --client:#b4a2d9; --client-bg:#231e33;
+    --pure:#e9866f;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 6px 18px -12px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0b1015;
+  --sheet:#111a21;
+  --grid:#1a242c;
+  --box:#18212a;
+  --ink:#e0e8ef;
+  --ink-2:#9fb0bf;
+  --ink-3:#6d7e8d;
+  --rule:#2f3e4a;
+  --wire:#5f7284;
+  --alloc:#6fb4ee;  --alloc-bg:#152836;
+  --arb:#4ecaae;    --arb-bg:#0f2b28;
+  --client:#b4a2d9; --client-bg:#231e33;
+  --pure:#e9866f;
+  --shadow:0 1px 0 rgba(0,0,0,.4), 0 6px 18px -12px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  font-size:14px;
+  line-height:1.55;
+}
+.page{max-width:1520px;margin:0 auto;padding:26px 22px 64px}
+
+/* ---------- titleblock ---------- */
+.titleblock{
+  border:1.5px solid var(--ink);
+  background:var(--sheet);
+  display:grid;
+  grid-template-columns:minmax(300px,1.5fr) repeat(3,minmax(150px,1fr));
+}
+.tb-cell{padding:9px 14px;border-left:1px solid var(--rule)}
+.tb-cell:first-child{border-left:0}
+.tb-k{
+  font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;
+  font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.tb-v{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.tb-title{
+  font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;
+  font-size:27px;font-weight:700;letter-spacing:-.01em;line-height:1.12;margin-top:1px;
+  color:var(--ink);
+}
+.tb-sub{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border:1.5px solid var(--ink);border-top:0;
+  background:var(--sheet);padding:8px 14px;
+}
+.toolbar .lbl{
+  font-family:"IBM Plex Sans Condensed",sans-serif;font-size:9.5px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+}
+button.zb{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;
+  background:var(--box);color:var(--ink-2);
+  border:1px solid var(--rule);border-radius:3px;
+  padding:3px 11px;cursor:pointer;
+}
+button.zb:hover{border-color:var(--alloc);color:var(--alloc)}
+button.zb:focus-visible{outline:2px solid var(--alloc);outline-offset:2px}
+button.zb[aria-pressed="true"]{background:var(--alloc-bg);border-color:var(--alloc);color:var(--alloc)}
+#zval{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3);margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* ---------- sheet ---------- */
+#frame{
+  border:1.5px solid var(--ink);border-top:0;
+  background:var(--sheet);
+  overflow:auto;
+  max-height:min(940px,82vh);
+}
+#sizer{position:relative}
+#sheet{
+  position:relative;width:1700px;height:1930px;
+  transform-origin:0 0;
+  background-image:
+    linear-gradient(to right,var(--grid) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+#wires{position:absolute;inset:0;z-index:1}
+.wire{fill:none;stroke:var(--wire);stroke-width:1.6}
+.dash{stroke-dasharray:7 5}
+.hollow{fill:var(--sheet);stroke:var(--wire);stroke-width:1.6}
+.solid{fill:var(--wire);stroke:var(--wire);stroke-width:1.6;stroke-linejoin:round}
+.wlabel{fill:var(--ink-2);font-family:"IBM Plex Mono",monospace;font-size:11px}
+.wlabel.dim{fill:var(--ink-3);font-size:10.5px;font-style:italic}
+
+/* ---------- uml boxes ---------- */
+.uml{
+  position:absolute;z-index:2;
+  background:var(--box);
+  border:1.5px solid var(--rule);
+  border-radius:3px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.uml.alloc{border-color:var(--alloc)}
+.uml.arb{border-color:var(--arb)}
+.uml.client{border-color:var(--client)}
+
+.hdr{height:46px;padding:5px 10px;border-bottom:1px solid var(--rule)}
+.alloc > .hdr{background:var(--alloc-bg);border-bottom-color:var(--alloc)}
+.arb   > .hdr{background:var(--arb-bg);border-bottom-color:var(--arb)}
+.client> .hdr{background:var(--client-bg);border-bottom-color:var(--client)}
+.eyebrow{
+  height:13px;line-height:13px;
+  font-family:"IBM Plex Sans Condensed",sans-serif;
+  font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);white-space:nowrap;overflow:hidden;
+}
+.cname{
+  height:23px;line-height:23px;
+  font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;
+  font-size:16px;font-weight:700;letter-spacing:-.005em;white-space:nowrap;
+}
+.alloc .cname{color:var(--alloc)}
+.arb   .cname{color:var(--arb)}
+.client .cname{color:var(--client)}
+.cname.abstract{font-style:italic;font-weight:600}
+.small .cname{font-size:13.5px}
+
+.cmp{padding:7px 10px;border-top:1px solid var(--rule)}
+.cmp:first-of-type{border-top:0}
+.row{display:flex;align-items:baseline;gap:10px;height:20px;line-height:20px}
+.sig{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;
+  white-space:pre;overflow:hidden;text-overflow:ellipsis;
+  color:var(--ink);flex:1 1 auto;min-width:0;
+}
+.small .sig{font-size:11.5px}
+.tag{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-style:italic;
+  color:var(--ink-3);flex:0 0 auto;white-space:nowrap;
+}
+.tag.pv{color:var(--pure);font-style:normal}
+.vis{color:var(--ink-3)}
+.kw{color:var(--ink-2)}
+.none{font-family:"IBM Plex Sans",sans-serif;font-size:11.5px;font-style:italic;color:var(--ink-3)}
+
+/* ---------- note ---------- */
+.note{
+  position:absolute;z-index:2;background:var(--box);
+  border:1.5px dashed var(--rule);border-radius:3px;padding:12px 14px;
+}
+.note h4{
+  margin:0 0 8px;
+  font-family:"IBM Plex Sans Condensed",sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);
+}
+.note pre{
+  margin:0;font-family:"IBM Plex Mono",monospace;font-size:10.5px;line-height:17px;
+  color:var(--ink);white-space:pre;overflow-x:auto;
+}
+.note .ph{color:var(--alloc);font-weight:600}
+.note .ar{color:var(--arb)}
+
+/* ---------- legend + notes ---------- */
+.below{display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,1.15fr);gap:22px;margin-top:26px}
+@media (max-width:840px){.below{grid-template-columns:1fr}}
+h3.sect{
+  font-family:"IBM Plex Sans Condensed",sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+.legend{display:grid;grid-template-columns:56px 1fr;gap:6px 12px;align-items:center}
+.legend svg{display:block}
+.legend span{font-size:12.5px;color:var(--ink-2)}
+.legend span b{color:var(--ink);font-weight:600}
+.findings{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+.findings li{font-size:13px;color:var(--ink-2);padding-left:16px;position:relative;line-height:1.5}
+.findings li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--alloc);border-radius:1px}
+.findings code{font-family:"IBM Plex Mono",monospace;font-size:11.8px;color:var(--ink);background:var(--alloc-bg);padding:1px 4px;border-radius:2px}
+.foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="titleblock">
+    <div class="tb-cell">
+      <div class="tb-k">UML class diagram — sheet 1 of 1</div>
+      <div class="tb-title">Allocator &amp; Arbiter Class Map</div>
+      <div class="tb-sub">Collective per-cycle allocation and round-robin arbitration in the router pipeline.</div>
+    </div>
+    <div class="tb-cell">
+      <div class="tb-k">Scope</div>
+      <div class="tb-v">Simulator/Core/Network/<br>&nbsp;&nbsp;allocators/ + arbiters/</div>
+    </div>
+    <div class="tb-cell">
+      <div class="tb-k">Classes / structs</div>
+      <div class="tb-v">6 classes · 2 nested</div>
+    </div>
+    <div class="tb-cell">
+      <div class="tb-k">Branch</div>
+      <div class="tb-v">chandan/feature</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <span class="lbl">Zoom</span>
+    <button class="zb" id="b-fit" aria-pressed="true">Fit width</button>
+    <button class="zb" id="b-100" aria-pressed="false">100%</button>
+    <button class="zb" id="b-150" aria-pressed="false">150%</button>
+    <span id="zval">100%</span>
+  </div>
+
+  <div id="frame">
+    <div id="sizer">
+      <div id="sheet">
+
+        <svg id="wires" width="1700" height="1930" viewBox="0 0 1700 1930" aria-hidden="true">
+          <!-- generalization: SparseAllocator -> Allocator -->
+          <line class="wire" x1="440" y1="730" x2="440" y2="691"/>
+          <polygon class="hollow" points="440,676 431,692 449,692"/>
+          <!-- generalization: SeparableAllocator -> SparseAllocator -->
+          <line class="wire" x1="440" y1="1160" x2="440" y2="1121"/>
+          <polygon class="hollow" points="440,1106 431,1122 449,1122"/>
+          <!-- generalization: SeparableInputFirstAllocator -> SeparableAllocator -->
+          <line class="wire" x1="440" y1="1450" x2="440" y2="1411"/>
+          <polygon class="hollow" points="440,1396 431,1412 449,1412"/>
+          <!-- generalization: RoundRobinArbiter -> Arbiter -->
+          <line class="wire" x1="1320" y1="1490" x2="1320" y2="1431"/>
+          <polygon class="hollow" points="1320,1416 1311,1432 1329,1432"/>
+
+          <!-- composition: SeparableAllocator *-- Arbiter (_input_arb) -->
+          <polygon class="solid" points="780,1215 794,1208 808,1215 794,1222"/>
+          <line class="wire" x1="808" y1="1215" x2="1002" y2="1215"/>
+          <polyline class="wire" points="1000,1209 1010,1215 1000,1221"/>
+          <text class="wlabel" x="818" y="1206">_input_arb</text>
+          <text class="wlabel" x="998" y="1206" text-anchor="end">inputs</text>
+          <!-- composition: SeparableAllocator *-- Arbiter (_output_arb) -->
+          <polygon class="solid" points="780,1305 794,1298 808,1305 794,1312"/>
+          <line class="wire" x1="808" y1="1305" x2="1002" y2="1305"/>
+          <polyline class="wire" points="1000,1299 1010,1305 1000,1311"/>
+          <text class="wlabel" x="818" y="1296">_output_arb</text>
+          <text class="wlabel" x="998" y="1296" text-anchor="end">outputs</text>
+          <text class="wlabel dim" x="905" y="1262" text-anchor="middle">owned · std::unique_ptr</text>
+
+          <!-- aggregation: ChannelPipeline o-- Allocator -->
+          <polygon class="hollow" points="1010,268 996,261 982,268 996,275"/>
+          <line class="wire" x1="982" y1="268" x2="790" y2="268"/>
+          <polyline class="wire" points="790,262 780,268 790,274"/>
+          <text class="wlabel" x="976" y="258" text-anchor="end">_vc_allocator, _sw_allocator</text>
+          <text class="wlabel dim" x="976" y="286" text-anchor="end">2 · std::shared_ptr&lt;Allocator&gt;</text>
+
+          <!-- nested: Allocator (+) Request -->
+          <line class="wire" x1="800" y1="560" x2="812" y2="560"/>
+          <circle class="hollow" cx="792" cy="560" r="8"/>
+          <line class="wire" x1="784" y1="560" x2="800" y2="560"/>
+          <line class="wire" x1="792" y1="552" x2="792" y2="568"/>
+          <!-- nested: Arbiter (+) entry_t -->
+          <line class="wire" x1="1255" y1="961" x2="1255" y2="974"/>
+          <line class="wire" x1="1255" y1="990" x2="1255" y2="1000"/>
+          <circle class="hollow" cx="1255" cy="982" r="8"/>
+          <line class="wire" x1="1247" y1="982" x2="1263" y2="982"/>
+          <line class="wire" x1="1255" y1="974" x2="1255" y2="990"/>
+
+          <!-- dependency: Allocator::NewAllocator() creates SeparableInputFirstAllocator -->
+          <polyline class="wire dash" points="100,640 46,640 46,1520 90,1520"/>
+          <polyline class="wire" points="90,1514 100,1520 90,1526"/>
+          <text class="wlabel" x="40" y="1080" text-anchor="middle" transform="rotate(-90 40 1080)">«create» Allocator::NewAllocator()</text>
+
+          <!-- dependency: Arbiter::NewArbiter() creates RoundRobinArbiter -->
+          <polyline class="wire dash" points="1630,1350 1670,1350 1670,1560 1640,1560"/>
+          <polyline class="wire" points="1640,1554 1630,1560 1640,1566"/>
+          <text class="wlabel" x="1662" y="1455" text-anchor="middle" transform="rotate(-90 1662 1455)">«create» Arbiter::NewArbiter()</text>
+
+          <!-- note anchor -->
+          <line class="wire dash" x1="440" y1="1606" x2="440" y2="1680"/>
+        </svg>
+
+        <!-- ============ Allocator ============ -->
+        <div class="uml alloc" style="left:100px;top:200px;width:680px;height:476px">
+          <div class="hdr">
+            <div class="eyebrow">«abstract» · namespace Core::Network</div>
+            <div class="cname abstract">Allocator</div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">#</span> _inputs   : int</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _outputs  : int</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _inmatch  : std::vector&lt;int&gt;</span><span class="tag">[out] → granted input</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _outmatch : std::vector&lt;int&gt;</span><span class="tag">[in] → granted output</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _dirty    : bool</span><span class="tag">set by AddRequest()</span></div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">+</span> Allocator(inputs: int, outputs: int)</span><span class="tag">«ctor»</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> ~Allocator()</span><span class="tag">virtual = default</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> AddRequest(in: int, out: int, label: int,</span></div>
+            <div class="row"><span class="sig">      in_pri: int = 0, out_pri: int = 0) : void</span><span class="tag">virtual</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> RemoveRequest(in: int, out: int, label: int) : void</span><span class="tag pv">= 0</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> ReadRequest(out_req: Request&amp;, in: int, out: int) : bool</span><span class="tag pv">const, = 0</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Allocate() : void</span><span class="tag pv">= 0</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Clear() : void</span><span class="tag">virtual</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> OutputAssigned(in: int) : int</span><span class="tag">const</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> InputAssigned(out: int) : int</span><span class="tag">const</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> PrintGrants(os: std::ostream* = nullptr) : void</span><span class="tag">const</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> PrintRequests(os: std::ostream* = nullptr) : void</span><span class="tag">const, virtual</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> NewAllocator(name: const std::string&amp;,</span></div>
+            <div class="row"><span class="sig">      alloc_type: const std::string&amp;, inputs: int,</span></div>
+            <div class="row"><span class="sig">      outputs: int) : Allocator*</span><span class="tag">static · factory</span></div>
+          </div>
+        </div>
+
+        <!-- ============ Allocator::Request ============ -->
+        <div class="uml alloc small" style="left:812px;top:480px;width:188px;height:161px">
+          <div class="hdr">
+            <div class="eyebrow">«struct» nested</div>
+            <div class="cname">Allocator::Request</div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">+</span> active  : bool</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> port    : int</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> label   : int</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> in_pri  : int</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> out_pri : int</span></div>
+          </div>
+        </div>
+
+        <!-- ============ SparseAllocator ============ -->
+        <div class="uml alloc" style="left:100px;top:730px;width:680px;height:376px">
+          <div class="hdr">
+            <div class="eyebrow">«abstract» · namespace Core::Network</div>
+            <div class="cname abstract">SparseAllocator</div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">#</span> _in_req  : std::vector&lt;std::map&lt;int, Request&gt;&gt;</span><span class="tag">[in][out]</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _out_req : std::vector&lt;std::map&lt;int, Request&gt;&gt;</span><span class="tag">[out][in]</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _in_occ  : std::set&lt;int&gt;</span><span class="tag">occupied inputs</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _out_occ : std::set&lt;int&gt;</span><span class="tag">occupied outputs</span></div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">+</span> SparseAllocator(inputs: int, outputs: int)</span><span class="tag">«ctor»</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> AddRequest(in: int, out: int, label: int,</span></div>
+            <div class="row"><span class="sig">      in_pri: int = 0, out_pri: int = 0) : void</span><span class="tag">override</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> RemoveRequest(in: int, out: int, label: int) : void</span><span class="tag">override</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> ReadRequest(out_req: Request&amp;, in: int, out: int) : bool</span><span class="tag">const, override</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> OutputHasRequests(out: int) : bool</span><span class="tag">const</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> InputHasRequests(in: int) : bool</span><span class="tag">const</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> NumOutputRequests(out: int) : int</span><span class="tag">const</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> NumInputRequests(in: int) : int</span><span class="tag">const</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Clear() : void</span><span class="tag">override</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> PrintRequests(os: std::ostream* = nullptr) : void</span><span class="tag">const, override</span></div>
+          </div>
+        </div>
+
+        <!-- ============ SeparableAllocator ============ -->
+        <div class="uml alloc" style="left:100px;top:1160px;width:680px;height:236px">
+          <div class="hdr">
+            <div class="eyebrow">«abstract» · namespace Core::Network</div>
+            <div class="cname abstract">SeparableAllocator</div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">#</span> _input_arb  : std::vector&lt;std::unique_ptr&lt;Arbiter&gt;&gt;</span><span class="tag">size = inputs</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _output_arb : std::vector&lt;std::unique_ptr&lt;Arbiter&gt;&gt;</span><span class="tag">size = outputs</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _name       : std::string</span><span class="tag">debug tag</span></div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">+</span> SeparableAllocator(inputs: int, outputs: int,</span></div>
+            <div class="row"><span class="sig">      arb_type: const std::string&amp; = "round_robin",</span></div>
+            <div class="row"><span class="sig">      name: const std::string&amp; = "")</span><span class="tag">«ctor»</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> ~SeparableAllocator()</span><span class="tag">virtual</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Clear() : void</span><span class="tag">virtual, override</span></div>
+          </div>
+        </div>
+
+        <!-- ============ SeparableInputFirstAllocator ============ -->
+        <div class="uml alloc" style="left:100px;top:1450px;width:680px;height:156px">
+          <div class="hdr">
+            <div class="eyebrow">«concrete» · namespace Core::Network</div>
+            <div class="cname">SeparableInputFirstAllocator</div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="none">no new data members — inherits _input_arb / _output_arb</span></div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">+</span> SeparableInputFirstAllocator(inputs: int, outputs: int,</span></div>
+            <div class="row"><span class="sig">      name: const std::string&amp; = "")</span><span class="tag">«ctor» arb = round_robin</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Allocate() : void</span><span class="tag">override · see note</span></div>
+          </div>
+        </div>
+
+        <!-- ============ ChannelPipeline ============ -->
+        <div class="uml client" style="left:1010px;top:200px;width:620px;height:136px">
+          <div class="hdr">
+            <div class="eyebrow">«client» abridged · namespace Core::Network</div>
+            <div class="cname">ChannelPipeline</div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">-</span> _vc_allocator : std::shared_ptr&lt;Allocator&gt;</span><span class="tag">P·V × P·V</span></div>
+            <div class="row"><span class="sig"><span class="vis">-</span> _sw_allocator : std::shared_ptr&lt;Allocator&gt;</span><span class="tag">P × P</span></div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="none">per cycle: Clear() → AddRequest() → Allocate() → OutputAssigned()</span></div>
+          </div>
+        </div>
+
+        <!-- ============ Arbiter::entry_t ============ -->
+        <div class="uml arb small" style="left:1150px;top:840px;width:210px;height:121px">
+          <div class="hdr">
+            <div class="eyebrow">«struct» nested, protected</div>
+            <div class="cname">Arbiter::entry_t</div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">+</span> valid : bool</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> id    : int</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> pri   : int</span></div>
+          </div>
+        </div>
+
+        <!-- ============ Arbiter ============ -->
+        <div class="uml arb" style="left:1010px;top:1000px;width:620px;height:416px">
+          <div class="hdr">
+            <div class="eyebrow">«abstract» · global namespace ::</div>
+            <div class="cname abstract">Arbiter</div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">#</span> _request     : std::vector&lt;entry_t&gt;</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _size        : int</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _selected    : int</span><span class="tag">last winner</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _highest_pri : int</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _best_input  : int</span><span class="tag">running best</span></div>
+            <div class="row"><span class="sig"><span class="vis">#</span> _name        : std::string</span><span class="tag">debug tag</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> _num_reqs    : int</span><span class="tag">public field</span></div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">+</span> Arbiter(name: const std::string&amp;, size: int)</span><span class="tag">«ctor»</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> ~Arbiter()</span><span class="tag">virtual = default</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> PrintState() : void</span><span class="tag pv">const, = 0</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> AddRequest(input: int, id: int, pri: int) : void</span><span class="tag">virtual</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> UpdateState() : void</span><span class="tag pv">= 0</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Arbitrate(id: int* = 0, pri: int* = 0) : int</span><span class="tag">virtual</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Clear() : void</span><span class="tag">virtual</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> LastWinner() : int</span><span class="tag">const, inline</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> NewArbiter(arb_type: const std::string&amp;, size: int,</span></div>
+            <div class="row"><span class="sig">      name: const std::string&amp; = "") : Arbiter*</span><span class="tag">static · factory</span></div>
+          </div>
+        </div>
+
+        <!-- ============ RoundRobinArbiter ============ -->
+        <div class="uml arb" style="left:1010px;top:1490px;width:620px;height:256px">
+          <div class="hdr">
+            <div class="eyebrow">«concrete» · global namespace ::</div>
+            <div class="cname">RoundRobinArbiter</div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">-</span> _pointer : int</span><span class="tag">survives Clear()</span></div>
+          </div>
+          <div class="cmp">
+            <div class="row"><span class="sig"><span class="vis">+</span> RoundRobinArbiter(name: const std::string&amp;, size: int)</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> PrintState() : void</span><span class="tag">const, override</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> UpdateState() : void</span><span class="tag">override</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Arbitrate(id: int* = 0, pri: int* = 0) : int</span><span class="tag">override</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> AddRequest(input: int, id: int, pri: int) : void</span><span class="tag">override</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Clear() : void</span><span class="tag">override</span></div>
+            <div class="row"><span class="sig"><span class="vis">+</span> Supersedes(input1: int, pri1: int, input2: int,</span></div>
+            <div class="row"><span class="sig">      pri2: int, offset: int, size: int) : bool</span><span class="tag">static, inline</span></div>
+          </div>
+        </div>
+
+        <!-- ============ note ============ -->
+        <div class="note" style="left:100px;top:1680px;width:680px;height:210px">
+          <h4>Note · SeparableInputFirstAllocator::Allocate()</h4>
+<pre><span class="ph">Phase 1 — intent</span>   for in in 0.._inputs:
+                    for (out, req) in _in_req[in] if req.active:
+                        <span class="ar">_input_arb[in]-&gt;AddRequest(out, req.label, req.in_pri)</span>
+                    intent[in] = <span class="ar">_input_arb[in]-&gt;Arbitrate()</span>
+<span class="ph">Phase 2 — grant</span>    for in with intent[in] &gt;= 0:  ReadRequest(req, in, out)
+                        <span class="ar">_output_arb[out]-&gt;AddRequest(in, req.label, req.out_pri)</span>
+                    for out: winner = <span class="ar">_output_arb[out]-&gt;Arbitrate()</span>
+                        _inmatch[out] = winner;  _outmatch[winner] = out
+                        <span class="ar">_input_arb[winner]-&gt;UpdateState()</span>  <span class="ar">_output_arb[out]-&gt;UpdateState()</span></pre>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="below">
+    <div>
+      <h3 class="sect">Relationship notation</h3>
+      <div class="legend">
+        <svg width="56" height="18" viewBox="0 0 56 18"><line class="wire" x1="0" y1="9" x2="41" y2="9"/><polygon class="hollow" points="56,9 41,3 41,15"/></svg>
+        <span><b>Generalization</b> — public inheritance</span>
+
+        <svg width="56" height="18" viewBox="0 0 56 18"><polygon class="solid" points="0,9 10,3 20,9 10,15"/><line class="wire" x1="20" y1="9" x2="50" y2="9"/><polyline class="wire" points="48,4 56,9 48,14"/></svg>
+        <span><b>Composition</b> — owner destroys the part (<code>unique_ptr</code>)</span>
+
+        <svg width="56" height="18" viewBox="0 0 56 18"><polygon class="hollow" points="0,9 10,3 20,9 10,15"/><line class="wire" x1="20" y1="9" x2="50" y2="9"/><polyline class="wire" points="48,4 56,9 48,14"/></svg>
+        <span><b>Aggregation</b> — shared ownership (<code>shared_ptr</code>)</span>
+
+        <svg width="56" height="18" viewBox="0 0 56 18"><circle class="hollow" cx="9" cy="9" r="8"/><line class="wire" x1="1" y1="9" x2="17" y2="9"/><line class="wire" x1="9" y1="1" x2="9" y2="17"/><line class="wire" x1="17" y1="9" x2="56" y2="9"/></svg>
+        <span><b>Nested type</b> — declared inside the owner class</span>
+
+        <svg width="56" height="18" viewBox="0 0 56 18"><line class="wire dash" x1="0" y1="9" x2="48" y2="9"/><polyline class="wire" points="48,4 56,9 48,14"/></svg>
+        <span><b>Dependency</b> — <code>«create»</code> from a static factory</span>
+      </div>
+      <h3 class="sect" style="margin-top:22px">Member notation</h3>
+      <div class="legend" style="grid-template-columns:56px 1fr">
+        <svg width="56" height="18" viewBox="0 0 56 18"><text x="0" y="13" style="font-family:'IBM Plex Mono',monospace;font-size:12px;fill:var(--ink-2)">+  #  -</text></svg>
+        <span>public · protected · private</span>
+        <svg width="56" height="18" viewBox="0 0 56 18"><text x="0" y="13" style="font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--pure)">= 0</text></svg>
+        <span>pure virtual — forces the subclass to implement it</span>
+        <svg width="56" height="18" viewBox="0 0 56 18"><text x="0" y="13" style="font-family:'IBM Plex Sans Condensed',sans-serif;font-style:italic;font-size:13px;fill:var(--ink-2)">Italic</text></svg>
+        <span>abstract class — cannot be instantiated</span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="sect">What the diagram exposes</h3>
+      <ul class="findings">
+        <li><code>Arbiter</code> and <code>RoundRobinArbiter</code> sit in the <b>global namespace</b>, while every allocator is inside <code>Core::Network</code> — the only cross-namespace edge in the design is the composition from <code>SeparableAllocator</code>.</li>
+        <li><code>SparseAllocator</code> is still abstract: it implements <code>RemoveRequest</code> and <code>ReadRequest</code> but leaves <code>Allocate()</code> pure, so <code>SeparableInputFirstAllocator</code> is the first instantiable class in the chain.</li>
+        <li><code>Arbiter::_num_reqs</code> is the one <b>public</b> data member on either hierarchy; all its siblings are protected.</li>
+        <li><code>RoundRobinArbiter::Clear()</code> deliberately does <b>not</b> reset <code>_pointer</code> — round-robin fairness state only advances in <code>UpdateState()</code>, and only on an actual grant.</li>
+        <li>Both factories are unconditional today: <code>NewAllocator</code> recognises only <code>"separable_input_first"</code> (returning <code>nullptr</code> otherwise) and <code>NewArbiter</code> only <code>"round_robin"</code>.</li>
+        <li>Untracked <code>Network/allocators.h</code> declares a second, unrelated <code>Core::Network::Allocator</code> with a different member set. Nothing includes it — it is not on this diagram, and including it would collide with <code>allocators/allocator.hpp</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">Traced from allocator.hpp/.cpp · separable.hpp/.cpp · separable_input_first.hpp/.cpp · arbiter.hpp/.cpp · roundrobin_arb.hpp/.cpp · channel_pipeline.h</div>
+</div>
+
+<script>
+(function(){
+  var W=1700,H=1930;
+  var sheet=document.getElementById('sheet'),sizer=document.getElementById('sizer'),frame=document.getElementById('frame');
+  var btns={fit:document.getElementById('b-fit'),'100':document.getElementById('b-100'),'150':document.getElementById('b-150')};
+  var mode='fit';
+  function apply(s){
+    sheet.style.transform='scale('+s+')';
+    sizer.style.width=(W*s)+'px';
+    sizer.style.height=(H*s)+'px';
+    document.getElementById('zval').textContent=Math.round(s*100)+'%';
+  }
+  function render(){
+    if(mode==='fit'){apply(Math.max(0.2,Math.min(1,(frame.clientWidth-4)/W)));}
+    else{apply(parseInt(mode,10)/100);}
+    for(var k in btns){btns[k].setAttribute('aria-pressed',String(k===mode));}
+  }
+  btns.fit.addEventListener('click',function(){mode='fit';render();});
+  btns['100'].addEventListener('click',function(){mode='100';render();});
+  btns['150'].addEventListener('click',function(){mode='150';render();});
+  if(window.ResizeObserver){new ResizeObserver(function(){if(mode==='fit')render();}).observe(frame);}
+  else{window.addEventListener('resize',function(){if(mode==='fit')render();});}
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel Pipeline Class Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root {
+    --ground:   #EDF0F3;
+    --panel:    #FBFCFD;
+    --ink:      #101619;
+    --muted:    #59686F;
+    --rule:     #CBD5DB;
+    --rule-str: #8FA3AD;
+    --structure:#0F6E8A; 
+    --signal:   #A85D0C;
+    --wash:     #DFEDF2;
+    --wash-sig: #F5E9D8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:   #0D1316;
+      --panel:    #141C20;
+      --ink:      #DBE4E8;
+      --muted:    #8497A0;
+      --rule:     #25333A;
+      --rule-str: #4E646E;
+      --structure:#4DBBD6;
+      --signal:   #E2A845;
+      --wash:     #12303A;
+      --wash-sig: #302511;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:   #0D1316;
+    --panel:    #141C20;
+    --ink:      #DBE4E8;
+    --muted:    #8497A0;
+    --rule:     #25333A;
+    --rule-str: #4E646E;
+    --structure:#4DBBD6;
+    --signal:   #E2A845;
+    --wash:     #12303A;
+    --wash-sig: #302511;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 16.5px;
+    line-height: 1.62;
+    margin: 0;
+    padding: 0 20px 96px;
+  }
+
+  .sheet { max-width: 1000px; margin: 0 auto; }
+  .col   { max-width: 68ch; }
+
+  /* ---------- masthead ---------- */
+  .mast {
+    border-bottom: 1.5px solid var(--rule-str);
+    padding: 52px 0 20px;
+    margin-bottom: 40px;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 54px);
+    line-height: 1.03;
+    letter-spacing: -.005em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    margin: 0 0 16px;
+  }
+  .standfirst {
+    max-width: 62ch;
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 56px; }
+  h2 {
+    font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-top: 1.5px solid var(--rule-str);
+    padding-top: 10px;
+    margin: 0 0 20px;
+  }
+  h3 {
+    font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 32px 0 10px;
+  }
+  p { margin: 0 0 16px; }
+  .col > p:last-child { margin-bottom: 0; }
+
+  code, .mono {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .87em;
+  }
+  code {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: .5px 4px;
+  }
+  .src {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  b, strong { font-weight: 600; }
+
+  /* ---------- figures ---------- */
+  figure {
+    margin: 34px 0;
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--rule-str);
+  }
+  .fig-tag {
+    position: absolute;
+    top: 0; left: 0;
+    background: var(--rule-str);
+    color: var(--panel);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    padding: 3px 9px 2px;
+  }
+  .fig-body { overflow-x: auto; padding: 40px 22px 8px; }
+  figure svg { display: block; width: 100%; min-width: 620px; height: auto; color: var(--ink); }
+  figcaption {
+    border-top: 1px solid var(--rule);
+    padding: 12px 22px 14px;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 78ch;
+  }
+  figcaption b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- svg primitives ---------- */
+  .d text { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: var(--ink); }
+  .d .bx     { fill: var(--panel); stroke: var(--rule-str); stroke-width: 1.2; }
+  .d .bx-abs { fill: none;         stroke: var(--muted);    stroke-width: 1.2; stroke-dasharray: 5 3; }
+  .d .bx-hi  { fill: var(--wash);  stroke: var(--structure);stroke-width: 1.7; }
+  .d .bx-q   { fill: none;         stroke: var(--rule);     stroke-width: 1.1; }
+  .d .t   { font-size: 12px;   font-weight: 500; }
+  .d .tt  { font-size: 11px;   font-weight: 500; }
+  .d .tm  { font-size: 10px;   font-weight: 500; }
+  .d .s   { font-family: "Source Serif 4", Georgia, serif; font-size: 11.5px; fill: var(--muted); }
+  .d .ss  { font-family: "Source Serif 4", Georgia, serif; font-size: 10.5px; fill: var(--muted); }
+  .d .hd  { font-family: "IBM Plex Sans Condensed", system-ui, sans-serif; font-size: 11px;
+            font-weight: 700; letter-spacing: .13em; fill: var(--muted); }
+  .d .e      { fill: none; stroke: var(--rule-str); stroke-width: 1.3; }
+  .d .e-hi   { fill: none; stroke: var(--structure); stroke-width: 1.9; }
+  .d .e-sig  { fill: none; stroke: var(--signal);    stroke-width: 1.9; }
+  .d .e-dash { fill: none; stroke: var(--muted); stroke-width: 1.15; stroke-dasharray: 4 4; }
+  .d .fi { fill: var(--rule-str); }
+  .d .fh { fill: var(--structure); }
+  .d .fs { fill: var(--signal); }
+  .d .fo { fill: var(--panel); stroke: var(--rule-str); stroke-width: 1.2; }
+  .d .accent { fill: var(--structure); }
+  .d .warn   { fill: var(--signal); }
+
+  /* ---------- tables ---------- */
+  .tw { overflow-x: auto; margin: 26px 0; border: 1px solid var(--rule-str); background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th {
+    font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    text-align: left; color: var(--muted);
+    padding: 11px 16px; border-bottom: 1.5px solid var(--rule-str); white-space: nowrap;
+  }
+  td { padding: 11px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  td.k { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; white-space: nowrap; }
+  .tag {
+    display: inline-block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10px; letter-spacing: .06em; text-transform: uppercase;
+    padding: 1.5px 6px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap;
+  }
+  .tag.abs { color: var(--structure); }
+  .tag.con { color: var(--muted); }
+  .tag.rec { color: var(--muted); opacity: .8; }
+
+  /* ---------- call list ---------- */
+  ol.calls { counter-reset: c; list-style: none; padding: 0; margin: 22px 0; }
+  ol.calls > li {
+    counter-increment: c;
+    position: relative;
+    padding: 0 0 14px 46px;
+    border-left: 1px solid var(--rule);
+    margin-left: 12px;
+  }
+  ol.calls > li::before {
+    content: counter(c);
+    position: absolute; left: -13px; top: 1px;
+    width: 25px; height: 25px; border-radius: 50%;
+    background: var(--panel); border: 1px solid var(--rule-str);
+    color: var(--muted);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.calls > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  ol.calls .step { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; display: block; }
+  ol.calls .why  { color: var(--muted); font-size: 14.5px; }
+  ol.calls li.sub { margin-left: 44px; }
+  ol.calls li.sub::before { background: var(--wash); border-color: var(--structure); color: var(--structure); }
+
+  /* ---------- callout ---------- */
+  .note {
+    border: 1px solid var(--signal);
+    background: var(--wash-sig);
+    padding: 18px 22px;
+    margin: 30px 0;
+  }
+  .note h3 { margin-top: 0; color: var(--signal); }
+  .note p:last-child { margin-bottom: 0; }
+
+  .lede { font-size: 18.5px; }
+  .lede b { color: var(--ink); }
+
+  hr.end { border: 0; border-top: 1.5px solid var(--rule-str); margin: 56px 0 18px; }
+  .colophon { font-size: 13px; color: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+<header class="mast">
+  <p class="eyebrow">NoC Simulator · Core/Network</p>
+  <h1>Channel Pipeline<br>Class Map</h1>
+  <p class="standfirst">Every type in and around <span class="mono">channel_pipeline.cpp</span>, how it reaches the
+  allocator and the arbiter, and exactly which line makes each OOP idea real.</p>
+</header>
+
+<section>
+  <h2>The short answer</h2>
+  <div class="col">
+    <p class="lede"><span class="mono">channel_pipeline.h</span> declares <b>10 types</b>: one real class,
+    <span class="mono">ChannelPipeline</span>, one configuration struct, and eight tiny record structs nested
+    inside it that just carry entries between pipeline stages.</p>
+
+    <p>The important thing about <span class="mono">ChannelPipeline</span> is what it is <em>not</em>. It has no
+    base class, no derived classes, and not a single virtual function — its destructor is plain
+    <code>= default</code>. It is not a node in any hierarchy.</p>
+
+    <p>It is the <b>client</b> of three hierarchies that live outside it: routing, allocation, arbitration.
+    It holds each one through an abstract base pointer, so it can drive them without ever naming the concrete
+    class doing the work. That single decision is where all four of your OOP concepts show up at once.</p>
+  </div>
+
+  <div class="tw">
+  <table>
+    <thead>
+      <tr><th>Type</th><th>Kind</th><th>Declared</th><th>What it is for</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k">ChannelPipeline</td><td><span class="tag con">concrete</span></td><td class="src">channel_pipeline.h:47</td><td>The 5-stage input-queued router pipeline for one CHI channel</td></tr>
+      <tr><td class="k">StageCycles</td><td><span class="tag rec">config</span></td><td class="src">channel_pipeline.h:23</td><td>Per-stage latency (iq, rc, va, sa, st, cd) — namespace scope, aliased inside the class</td></tr>
+      <tr><td class="k">SwitchedFlitInfo</td><td><span class="tag rec">record</span></td><td class="src">:54</td><td>A flit that won SA this cycle, so a credit can go upstream</td></tr>
+      <tr><td class="k">PendingCredit</td><td><span class="tag rec">record</span></td><td class="src">:61</td><td>A credit waiting out the <span class="mono">cd</span> processing delay</td></tr>
+      <tr><td class="k">IncomingFlit</td><td><span class="tag rec">record</span></td><td class="src">:139</td><td>Arriving flit sitting in the input latch</td></tr>
+      <tr><td class="k">RouteEntry</td><td><span class="tag rec">record</span></td><td class="src">:162</td><td>Queued for route compute</td></tr>
+      <tr><td class="k">VCAllocEntry</td><td><span class="tag rec">record</span></td><td class="src">:163</td><td>Queued for VC allocation, carries the grant or stall code</td></tr>
+      <tr><td class="k">SWAllocEntry</td><td><span class="tag rec">record</span></td><td class="src">:164</td><td>Queued for switch allocation</td></tr>
+      <tr><td class="k">SWHoldEntry</td><td><span class="tag rec">record</span></td><td class="src">:165</td><td>Body flit riding an existing switch hold</td></tr>
+      <tr><td class="k">CrossbarEntry</td><td><span class="tag rec">record</span></td><td class="src">:166</td><td>Flit in switch traversal</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="col">
+    <p>The eight records are deliberately dumb: no methods, no invariants, no inheritance. They exist so that a
+    stage can stamp a time on an entry and hand it to the next stage. Treat them as data, not design.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Relationship 1 · Who owns whom</h2>
+  <div class="col">
+    <p>Two columns matter here. What the header <em>declares</em> is always an abstract base. What actually gets
+    constructed at run time is always a concrete leaf. The gap between the two columns is the polymorphism.</p>
+  </div>
+
+  <figure>
+    <span class="fig-tag">FIG. 1</span>
+    <div class="fig-body">
+      <svg class="d" viewBox="0 0 960 500" role="img" aria-label="Ownership diagram: CHIRouter composes four ChannelPipelines; each pipeline aggregates a shared_ptr to abstract IRoutingAlgo, which is really a MeshXYRoutingAlgo, and composes two shared_ptr to abstract Allocator, which are really SeparableInputFirstAllocators; each allocator in turn composes 2N unique_ptr to abstract Arbiter, which are really RoundRobinArbiters.">
+        <defs>
+          <marker id="f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker>
+          <marker id="f1d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+        </defs>
+
+        <text class="hd" x="290" y="26">DECLARED IN channel_pipeline.h</text>
+        <text class="hd" x="612" y="26">OBJECT ACTUALLY CONSTRUCTED</text>
+        <line x1="290" y1="36" x2="940" y2="36" stroke="var(--rule)" stroke-width="1"/>
+
+        <!-- left spine -->
+        <rect class="bx" x="24" y="56" width="200" height="50"/>
+        <text class="t"  x="124" y="80" text-anchor="middle">CHIRouter</text>
+        <text class="ss" x="124" y="96" text-anchor="middle">one per mesh node</text>
+
+        <polygon class="fi" points="124,106 131,116 124,126 117,116"/>
+        <path class="e" d="M124,126 V152" marker-end="url(#f1a)"/>
+        <text class="s" x="140" y="132">composes ×4</text>
+        <text class="s" x="140" y="146">unique_ptr</text>
+
+        <rect class="bx-hi" x="24" y="160" width="200" height="76"/>
+        <text class="t"  x="124" y="186" text-anchor="middle">ChannelPipeline</text>
+        <text class="ss" x="124" y="204" text-anchor="middle">concrete · no base class</text>
+        <text class="ss" x="124" y="220" text-anchor="middle">no virtual functions</text>
+
+        <!-- branch 1: routing (aggregation) -->
+        <circle class="fo" cx="231" cy="180" r="5.5"/>
+        <path class="e" d="M237,180 H258 V86 H282" marker-end="url(#f1a)"/>
+        <!-- branch 2: allocators (composition) -->
+        <polygon class="fi" points="224,212 231,206 238,212 231,218"/>
+        <path class="e" d="M238,212 H258 V266 H282" marker-end="url(#f1a)"/>
+
+        <!-- row A : routing -->
+        <rect class="bx-abs" x="290" y="58" width="258" height="58"/>
+        <text class="tt" x="302" y="82">shared_ptr&lt;IRoutingAlgo&gt;</text>
+        <text class="ss" x="302" y="101">abstract · 1 pure virtual</text>
+        <path class="e-dash" d="M550,87 H600" marker-end="url(#f1d)"/>
+        <rect class="bx" x="610" y="58" width="250" height="58"/>
+        <text class="tt" x="622" y="82">MeshXYRoutingAlgo</text>
+        <text class="ss" x="622" y="101">shared with 3 sibling pipelines</text>
+
+        <!-- row B : allocators -->
+        <rect class="bx-abs" x="290" y="238" width="258" height="72"/>
+        <text class="tt" x="302" y="262">shared_ptr&lt;Allocator&gt;  ×2</text>
+        <text class="ss" x="302" y="281">abstract · 3 pure virtuals</text>
+        <text class="ss" x="302" y="297">_vc_allocator · _sw_allocator</text>
+        <path class="e-dash" d="M550,274 H600" marker-end="url(#f1d)"/>
+        <rect class="bx-hi" x="610" y="238" width="250" height="72"/>
+        <text class="tt" x="622" y="262">SeparableInputFirstAllocator</text>
+        <text class="ss" x="622" y="281">built in the ctor, lines 42–44</text>
+        <text class="ss" x="622" y="297">sizes: PV×PV  and  P×P</text>
+
+        <!-- allocator composes arbiters -->
+        <polygon class="fi" points="700,310 707,317 700,324 693,317"/>
+        <path class="e" d="M700,324 V344 H420 V348" marker-end="url(#f1a)"/>
+        <text class="s" x="560" y="338" text-anchor="middle">composes 2·N arbiters · unique_ptr</text>
+
+        <!-- row C : arbiters -->
+        <rect class="bx-abs" x="290" y="356" width="258" height="58"/>
+        <text class="tt" x="302" y="380">unique_ptr&lt;Arbiter&gt;</text>
+        <text class="ss" x="302" y="399">abstract · 2 pure virtuals</text>
+        <path class="e-dash" d="M550,385 H600" marker-end="url(#f1d)"/>
+        <rect class="bx" x="610" y="356" width="250" height="58"/>
+        <text class="tt" x="622" y="380">RoundRobinArbiter</text>
+        <text class="ss" x="622" y="399">via Arbiter::NewArbiter()</text>
+
+        <!-- legend -->
+        <line x1="24" y1="446" x2="936" y2="446" stroke="var(--rule)" stroke-width="1"/>
+        <polygon class="fi" points="30,472 37,466 44,472 37,478"/>
+        <text class="s" x="52" y="476">composition — the owner destroys it</text>
+        <circle class="fo" cx="310" cy="472" r="5.5"/>
+        <text class="s" x="324" y="476">aggregation — shared, injected from outside</text>
+        <path class="e-dash" d="M620,472 H654" marker-end="url(#f1d)"/>
+        <text class="s" x="666" y="476">the real type sitting behind the base pointer</text>
+      </svg>
+    </div>
+    <figcaption><b>ChannelPipeline never mentions Arbiter.</b> Arbiters are two ownership hops away: the pipeline
+    owns allocators, the allocator owns arbiters. The routing algorithm is the one part injected from outside
+    (all four channel pipelines of a router share one object); the allocators are built inside the pipeline's own
+    constructor and die with it.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Relationship 2 · The three hierarchies</h2>
+  <div class="col">
+    <p>This is your generalization / specialization picture. Read it upward and you get generalization: strip the
+    details away until only the shared contract remains. Read it downward and you get specialization: each level
+    pins down exactly one more decision.</p>
+  </div>
+
+  <figure>
+    <span class="fig-tag">FIG. 2</span>
+    <div class="fig-body">
+      <svg class="d" viewBox="0 0 960 402" role="img" aria-label="Three inheritance hierarchies. Allocator to SparseAllocator to SeparableAllocator to SeparableInputFirstAllocator. Arbiter to RoundRobinArbiter. IRoutingAlgo to XYRoutingAlgo and MeshXYRoutingAlgo.">
+        <defs>
+          <marker id="f2t" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" class="fo"/></marker>
+        </defs>
+
+        <text class="hd" x="20"  y="20">ALLOCATORS</text>
+        <text class="hd" x="350" y="20">ARBITERS</text>
+        <text class="hd" x="670" y="20">ROUTING</text>
+        <line x1="20"  y1="28" x2="310" y2="28" stroke="var(--rule)" stroke-width="1"/>
+        <line x1="350" y1="28" x2="620" y2="28" stroke="var(--rule)" stroke-width="1"/>
+        <line x1="670" y1="28" x2="940" y2="28" stroke="var(--rule)" stroke-width="1"/>
+
+        <!-- column A: allocator ladder -->
+        <rect class="bx-abs" x="20" y="44" width="290" height="62"/>
+        <text class="t"  x="34" y="68">Allocator</text>
+        <text class="ss" x="34" y="86">«abstract» — the contract only:</text>
+        <text class="ss" x="34" y="100">AddRequest · Allocate · read grants</text>
+        <path class="e" d="M165,138 V122" marker-end="url(#f2t)"/>
+
+        <rect class="bx" x="20" y="138" width="290" height="62"/>
+        <text class="t"  x="34" y="162">SparseAllocator</text>
+        <text class="ss" x="34" y="180">+ how requests are stored:</text>
+        <text class="ss" x="34" y="194">per-input / per-output maps, not a table</text>
+        <path class="e" d="M165,232 V216" marker-end="url(#f2t)"/>
+
+        <rect class="bx" x="20" y="232" width="290" height="62"/>
+        <text class="t"  x="34" y="256">SeparableAllocator</text>
+        <text class="ss" x="34" y="274">+ the machinery: one Arbiter per input</text>
+        <text class="ss" x="34" y="288">and one per output</text>
+        <path class="e" d="M165,326 V310" marker-end="url(#f2t)"/>
+
+        <rect class="bx-hi" x="20" y="326" width="290" height="62"/>
+        <text class="tt" x="34" y="350">SeparableInputFirstAllocator</text>
+        <text class="ss" x="34" y="368">+ the order: inputs arbitrate first</text>
+        <text class="ss" x="34" y="382" fill="var(--structure)">← the only one ever constructed</text>
+
+        <!-- column B: arbiter -->
+        <rect class="bx-abs" x="350" y="44" width="270" height="62"/>
+        <text class="t"  x="364" y="68">Arbiter</text>
+        <text class="ss" x="364" y="86">«abstract» — pick one winner</text>
+        <text class="ss" x="364" y="100">out of N simultaneous requests</text>
+        <path class="e" d="M485,138 V122" marker-end="url(#f2t)"/>
+
+        <rect class="bx-hi" x="350" y="138" width="270" height="62"/>
+        <text class="t"  x="364" y="162">RoundRobinArbiter</text>
+        <text class="ss" x="364" y="180">+ a rotating priority pointer that</text>
+        <text class="ss" x="364" y="194">advances only on an actual grant</text>
+
+        <text class="s" x="350" y="238">The only concrete arbiter today.</text>
+        <text class="s" x="350" y="256">Arbiter::NewArbiter("round_robin")</text>
+        <text class="s" x="350" y="274">picks it by name — add a matrix</text>
+        <text class="s" x="350" y="292">arbiter and nothing above changes.</text>
+
+        <!-- column C: routing -->
+        <rect class="bx-abs" x="670" y="44" width="270" height="62"/>
+        <text class="t"  x="684" y="68">IRoutingAlgo</text>
+        <text class="ss" x="684" y="86">«abstract» — compute_route(flit)</text>
+        <text class="ss" x="684" y="100">returns one output port</text>
+
+        <path class="e" d="M805,126 V122" marker-end="url(#f2t)"/>
+        <path class="e" d="M735,138 V126 H875 V138"/>
+
+        <rect class="bx" x="670" y="138" width="130" height="62"/>
+        <text class="tm" x="682" y="160">XYRoutingAlgo</text>
+        <text class="ss" x="682" y="177">simplified</text>
+        <text class="ss" x="682" y="191">placeholder</text>
+
+        <rect class="bx" x="810" y="138" width="130" height="62"/>
+        <text class="tm" x="822" y="160">MeshXYRoutingAlgo</text>
+        <text class="ss" x="822" y="177">real rows×cols</text>
+        <text class="ss" x="822" y="191">X-then-Y mesh</text>
+
+        <text class="s" x="670" y="238">Siblings, not a chain. The pipeline</text>
+        <text class="s" x="670" y="256">is handed one of them and never</text>
+        <text class="s" x="670" y="274">learns which.</text>
+      </svg>
+    </div>
+    <figcaption><b>Dashed border = abstract</b> (has pure virtual functions, cannot be instantiated).
+    <b>Teal border = the class actually constructed at run time.</b> The allocator chain is four levels deep
+    because each level specializes a different dimension: the contract, then the storage, then the mechanism,
+    then the matching order.</figcaption>
+  </figure>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>Level</th><th>Adds</th><th>Still abstract?</th><th>File</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Allocator</td><td>The vocabulary: <span class="mono">AddRequest</span>, <span class="mono">Allocate</span>, <span class="mono">OutputAssigned</span>, <span class="mono">Clear</span></td><td>Yes — 3 pure virtuals</td><td class="src">allocators/allocator.hpp:26</td></tr>
+      <tr><td class="k">SparseAllocator</td><td>Request storage as <span class="mono">map</span> per input and per output</td><td>Yes — <span class="mono">Allocate()</span> still pure</td><td class="src">allocators/allocator.hpp:78</td></tr>
+      <tr><td class="k">SeparableAllocator</td><td>Owns <span class="mono">_input_arb[]</span> and <span class="mono">_output_arb[]</span></td><td>Yes — <span class="mono">Allocate()</span> still pure</td><td class="src">allocators/separable.hpp:18</td></tr>
+      <tr><td class="k">SeparableInputFirstAllocator</td><td>The two-phase input-first matching order</td><td>No — concrete</td><td class="src">allocators/separable_input_first.hpp:20</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Relationship 3 · Where the calls actually happen</h2>
+  <div class="col">
+    <p>The pipeline touches the allocators at exactly two of its five stages, and touches the routing algorithm at
+    exactly one. Everything else is buffers and bookkeeping.</p>
+  </div>
+
+  <figure>
+    <span class="fig-tag">FIG. 3</span>
+    <div class="fig-body">
+      <svg class="d" viewBox="0 0 960 262" role="img" aria-label="The five pipeline stages IQ, RC, VA, SA, ST in a row. RC calls the routing algorithm. VA and SA are the two stages that drive the allocators and, through them, the arbiters.">
+        <defs>
+          <marker id="f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker>
+          <marker id="f3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+        </defs>
+
+        <text class="hd" x="30" y="26">ChannelPipeline::Step() — ONE CYCLE</text>
+
+        <rect class="bx" x="30" y="46" width="164" height="58"/>
+        <text class="t"  x="112" y="72" text-anchor="middle">IQ</text>
+        <text class="ss" x="112" y="90" text-anchor="middle">InputQueuing</text>
+        <path class="e" d="M196,75 H208" marker-end="url(#f3a)"/>
+
+        <rect class="bx" x="214" y="46" width="164" height="58"/>
+        <text class="t"  x="296" y="72" text-anchor="middle">RC</text>
+        <text class="ss" x="296" y="90" text-anchor="middle">RouteCompute</text>
+        <path class="e" d="M380,75 H392" marker-end="url(#f3a)"/>
+
+        <rect class="bx-hi" x="398" y="46" width="164" height="58"/>
+        <text class="t"  x="480" y="72" text-anchor="middle">VA</text>
+        <text class="ss" x="480" y="90" text-anchor="middle">VC Allocation</text>
+        <path class="e" d="M564,75 H576" marker-end="url(#f3a)"/>
+
+        <rect class="bx-hi" x="582" y="46" width="164" height="58"/>
+        <text class="t"  x="664" y="72" text-anchor="middle">SA</text>
+        <text class="ss" x="664" y="90" text-anchor="middle">Switch Allocation</text>
+        <path class="e" d="M748,75 H760" marker-end="url(#f3a)"/>
+
+        <rect class="bx" x="766" y="46" width="164" height="58"/>
+        <text class="t"  x="848" y="72" text-anchor="middle">ST</text>
+        <text class="ss" x="848" y="90" text-anchor="middle">Switch Traversal</text>
+
+        <!-- RC hook -->
+        <path class="e-dash" d="M296,104 V146" marker-end="url(#f3d)"/>
+        <rect class="bx-q" x="150" y="150" width="238" height="62"/>
+        <text class="tm" x="162" y="172">_router_algo-&gt;compute_route()</text>
+        <text class="ss" x="162" y="190">virtual call → IRoutingAlgo</text>
+        <text class="ss" x="162" y="204">once per new packet head</text>
+
+        <!-- VA + SA bracket -->
+        <path class="e" d="M480,104 V120 H664 M664,104 V120 M664,120 V146" marker-end="url(#f3d)"/>
+        <rect class="bx-q" x="420" y="150" width="510" height="86"/>
+        <text class="tm" x="434" y="172">_vc_allocator-&gt;Clear() · AddRequest() · Allocate() · OutputAssigned()</text>
+        <text class="tm" x="434" y="192">_sw_allocator-&gt;Clear() · ReadRequest() · AddRequest() · Allocate()</text>
+        <line x1="434" y1="204" x2="916" y2="204" stroke="var(--rule)" stroke-width="1"/>
+        <text class="ss" x="434" y="222">every one of these is a virtual call → SeparableInputFirstAllocator → 2·N RoundRobinArbiters</text>
+      </svg>
+    </div>
+    <figcaption>Both allocator stages follow the same shape: <b>Clear</b> the last cycle's state, <b>AddRequest</b>
+    for every candidate, one collective <b>Allocate</b>, then read the matching back. VA additionally checks
+    downstream credit through <span class="mono">BufferState</span>; SA additionally does a round-robin supersede
+    with <span class="mono">ReadRequest</span> / <span class="mono">RemoveRequest</span> so one input port submits
+    at most one VC per output.</figcaption>
+  </figure>
+
+  <h3>The call chain, in order</h3>
+  <ol class="calls">
+    <li><span class="step">_vc_allocator-&gt;Clear()</span>
+        <span class="why">Virtual, and it cascades three levels: <span class="mono">SeparableAllocator::Clear</span> → <span class="mono">SparseAllocator::Clear</span> → <span class="mono">Allocator::Clear</span>, then wipes all 2·N arbiters. The arbiter <em>objects</em> are reused for the whole run; only their per-cycle request tables are emptied. <span class="src">channel_pipeline.cpp:66</span></span></li>
+    <li><span class="step">AddRequest(in_idx, out_idx, vc, 0, 0)</span>
+        <span class="why">One per legal input-VC → downstream-VC pair, filtered by <span class="mono">BufferState::IsAvailableFor</span> and <span class="mono">IsFullFor</span>. <span class="src">channel_pipeline.cpp:201</span></span></li>
+    <li><span class="step">Allocate()</span>
+        <span class="why">The pure virtual. Dispatches to <span class="mono">SeparableInputFirstAllocator</span>. <span class="src">channel_pipeline.cpp:210</span></span></li>
+    <li class="sub"><span class="step">_input_arb[in]-&gt;AddRequest(out, label, pri)  then  -&gt;Arbitrate()</span>
+        <span class="why">Phase 1. Each input picks the single output it most wants. <span class="src">separable_input_first.cpp:88–98</span></span></li>
+    <li class="sub"><span class="step">_output_arb[out]-&gt;AddRequest(in, label, pri)  then  -&gt;Arbitrate()</span>
+        <span class="why">Phase 2. Each output picks one winner among the inputs that chose it. <span class="src">separable_input_first.cpp:101–117</span></span></li>
+    <li class="sub"><span class="step">UpdateState()  on both winning arbiters</span>
+        <span class="why">Only now do the round-robin pointers advance — losing arbiters keep their position, which is what makes the fairness work. <span class="src">separable_input_first.cpp:118–119</span></span></li>
+    <li><span class="step">OutputAssigned(in_idx)</span>
+        <span class="why">The pipeline reads the matching back and turns a grant into VC state. <span class="src">channel_pipeline.cpp:219</span></span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Inside Allocate() — two phases, 2·N arbiters</h2>
+
+  <figure>
+    <span class="fig-tag">FIG. 4</span>
+    <div class="fig-body">
+      <svg class="d" viewBox="0 0 940 322" role="img" aria-label="Two-phase separable allocation. Each input VC submits requests to its own input arbiter; each input arbiter picks one intended output; those intents go to per-output arbiters; each output arbiter grants one input. Two inputs both target output 2, and only one wins.">
+        <defs>
+          <marker id="f4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker>
+          <marker id="f4h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fh"/></marker>
+          <marker id="f4s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fs"/></marker>
+          <marker id="f4x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+        </defs>
+
+        <path class="e-dash" d="M455,58 V292"/>
+        <text class="hd" x="250" y="22" text-anchor="middle">PHASE 1 · EACH INPUT PICKS ONE OUTPUT</text>
+        <text class="hd" x="660" y="22" text-anchor="middle">PHASE 2 · EACH OUTPUT PICKS ONE INPUT</text>
+
+        <text class="ss" x="75"  y="52" text-anchor="middle">requesting inputs</text>
+        <text class="ss" x="305" y="52" text-anchor="middle">one arbiter per input</text>
+        <text class="ss" x="607" y="52" text-anchor="middle">one arbiter per output</text>
+        <text class="ss" x="865" y="52" text-anchor="middle">granted outputs</text>
+
+        <!-- inputs -->
+        <rect class="bx" x="30" y="70"  width="90" height="36"/><text class="tm" x="75" y="93" text-anchor="middle">in 0</text>
+        <rect class="bx" x="30" y="122" width="90" height="36"/><text class="tm" x="75" y="145" text-anchor="middle">in 1</text>
+        <rect class="bx" x="30" y="174" width="90" height="36"/><text class="tm" x="75" y="197" text-anchor="middle">in 2</text>
+        <rect class="bx" x="30" y="226" width="90" height="36"/><text class="tm" x="75" y="249" text-anchor="middle">in 3</text>
+
+        <!-- requests -->
+        <path class="e" d="M120,88  H224" marker-end="url(#f4a)"/>
+        <path class="e" d="M120,140 H224" marker-end="url(#f4a)"/>
+        <path class="e" d="M120,192 H224" marker-end="url(#f4a)"/>
+        <path class="e" d="M120,244 H224" marker-end="url(#f4a)"/>
+        <text class="ss" x="172" y="82" text-anchor="middle">AddRequest ×k</text>
+
+        <!-- input arbiters -->
+        <rect class="bx" x="230" y="70"  width="150" height="36"/><text class="tm" x="305" y="93"  text-anchor="middle">_input_arb[0]</text>
+        <rect class="bx" x="230" y="122" width="150" height="36"/><text class="tm" x="305" y="145" text-anchor="middle">_input_arb[1]</text>
+        <rect class="bx" x="230" y="174" width="150" height="36"/><text class="tm" x="305" y="197" text-anchor="middle">_input_arb[2]</text>
+        <rect class="bx" x="230" y="226" width="150" height="36"/><text class="tm" x="305" y="249" text-anchor="middle">_input_arb[3]</text>
+
+        <!-- intents -->
+        <path class="e-hi"   d="M380,88  H455 V192 H524" marker-end="url(#f4h)"/>
+        <path class="e-hi"   d="M380,140 H430 V88  H524" marker-end="url(#f4h)"/>
+        <path class="e-dash" d="M380,192 H524" marker-end="url(#f4x)"/>
+        <path class="e-hi"   d="M380,244 H524" marker-end="url(#f4h)"/>
+        <text class="ss" x="470" y="208" fill="var(--muted)">loses · retries next cycle</text>
+
+        <!-- output arbiters -->
+        <rect class="bx" x="530" y="70"  width="155" height="36"/><text class="tm" x="607" y="93"  text-anchor="middle">_output_arb[0]</text>
+        <rect class="bx-q" x="530" y="122" width="155" height="36"/><text class="tm" x="607" y="145" text-anchor="middle" fill="var(--muted)">_output_arb[1]</text>
+        <rect class="bx" x="530" y="174" width="155" height="36"/><text class="tm" x="607" y="197" text-anchor="middle">_output_arb[2]</text>
+        <rect class="bx" x="530" y="226" width="155" height="36"/><text class="tm" x="607" y="249" text-anchor="middle">_output_arb[3]</text>
+        <text class="ss" x="694" y="146">no requests</text>
+
+        <!-- grants -->
+        <path class="e-sig" d="M685,88  H814" marker-end="url(#f4s)"/>
+        <path class="e-sig" d="M685,192 H814" marker-end="url(#f4s)"/>
+        <path class="e-sig" d="M685,244 H814" marker-end="url(#f4s)"/>
+
+        <!-- outputs -->
+        <rect class="bx" x="820" y="70"  width="90" height="36"/><text class="tm" x="865" y="93"  text-anchor="middle">out 0</text>
+        <rect class="bx-q" x="820" y="122" width="90" height="36"/><text class="tm" x="865" y="145" text-anchor="middle" fill="var(--muted)">out 1</text>
+        <rect class="bx" x="820" y="174" width="90" height="36"/><text class="tm" x="865" y="197" text-anchor="middle">out 2</text>
+        <rect class="bx" x="820" y="226" width="90" height="36"/><text class="tm" x="865" y="249" text-anchor="middle">out 3</text>
+
+        <line x1="30" y1="292" x2="910" y2="292" stroke="var(--rule)" stroke-width="1"/>
+        <path class="e-hi" d="M30,312 H62" marker-end="url(#f4h)"/>
+        <text class="s" x="72" y="316">intent from Phase 1</text>
+        <path class="e-sig" d="M250,312 H282" marker-end="url(#f4s)"/>
+        <text class="s" x="292" y="316">final grant from Phase 2</text>
+        <path class="e-dash" d="M500,312 H532" marker-end="url(#f4x)"/>
+        <text class="s" x="542" y="316">intent that lost its output arbitration</text>
+      </svg>
+    </div>
+    <figcaption>Inputs 0 and 2 both want output 2; <span class="mono">_output_arb[2]</span> admits exactly one and
+    the loser goes back on the request queue. <b>Arbiter count per pipeline:</b> the VC allocator is
+    P·V wide, so 2·(P·V) arbiters; the switch allocator is P wide, so 2·P. With P=6 ports and V=2 VCs that is
+    24 + 12 = <b>36 RoundRobinArbiter objects per pipeline</b>, and 144 per router across the four CHI channels.
+    They are created once and live for the whole simulation.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>The four OOP ideas, pinned to real lines</h2>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>Concept</th><th>Where it lives</th><th>What it buys you here</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Abstraction</b></td>
+        <td><span class="mono">Allocator</span>, <span class="mono">Arbiter</span>, <span class="mono">IRoutingAlgo</span> — all three are pure-virtual bases<br><span class="src">allocator.hpp:43–46 · arbiter.hpp:67,73 · routing_algo.h:18</span></td>
+        <td>The pipeline says <em>"allocate a matching"</em> and <em>"compute a route"</em>. It has no idea whether that is round-robin, iSLIP, XY, or adaptive.</td>
+      </tr>
+      <tr>
+        <td><b>Inheritance</b></td>
+        <td>3 chains: Allocator → Sparse → Separable → InputFirst; Arbiter → RoundRobin; IRoutingAlgo → XY / MeshXY<br><span class="src">see FIG. 2</span></td>
+        <td>Shared code is written once. <span class="mono">SparseAllocator::AddRequest</span> calls <span class="mono">Allocator::AddRequest</span> first, then adds its own map insert. <span class="src">allocator.cpp:84</span></td>
+      </tr>
+      <tr>
+        <td><b>Polymorphism</b></td>
+        <td><span class="mono">_vc_allocator-&gt;Allocate()</span> <span class="src">cp.cpp:210</span><br><span class="mono">_router_algo-&gt;compute_route()</span> <span class="src">cp.cpp:168</span><br><span class="mono">_input_arb[in]-&gt;Arbitrate()</span> <span class="src">sif.cpp:97</span></td>
+        <td>Static type is the base, dynamic type is the leaf; the vtable picks the body. Swapping in a matrix arbiter or an adaptive router changes zero lines of <span class="mono">channel_pipeline.cpp</span>.</td>
+      </tr>
+      <tr>
+        <td><b>Generalization</b><br><span class="src">bottom-up</span></td>
+        <td><span class="mono">RoundRobinArbiter</span> → <span class="mono">Arbiter</span>; the two routing algorithms → <span class="mono">IRoutingAlgo</span></td>
+        <td>The request table, <span class="mono">_size</span>, <span class="mono">_selected</span>, <span class="mono">Clear()</span> and the <span class="mono">Arbitrate()</span> read-back are common to <em>any</em> arbiter, so they were lifted into the base.</td>
+      </tr>
+      <tr>
+        <td><b>Specialization</b><br><span class="src">top-down</span></td>
+        <td>The four-level allocator ladder<br><span class="src">see the table under FIG. 2</span></td>
+        <td>Each level narrows exactly one decision — contract, then storage, then mechanism, then order — so a new allocator can branch off at whichever level it needs.</td>
+      </tr>
+      <tr>
+        <td><b>Composition</b><br><span class="src">bonus, and it matters</span></td>
+        <td><span class="mono">unique_ptr</span> / by-value members</td>
+        <td>CHIRouter owns 4 pipelines; a pipeline owns its 2 allocators, its <span class="mono">VirtualChannel[P][V]</span> and <span class="mono">BufferState[P]</span>; an allocator owns its arbiters. Destroying a router destroys all 144 arbiters, in order, through virtual destructors.</td>
+      </tr>
+      <tr>
+        <td><b>Aggregation</b></td>
+        <td><span class="mono">shared_ptr&lt;IRoutingAlgo&gt;</span> passed into the constructor <span class="src">chi_router.cpp:24–27</span></td>
+        <td>The routing algorithm outlives no single pipeline — one object is shared by all four channels of a router.</td>
+      </tr>
+      <tr>
+        <td><b>Encapsulation</b></td>
+        <td>Everything after <span class="mono">private:</span> in <span class="mono">channel_pipeline.h:94</span></td>
+        <td>The public surface is 7 methods. All twelve pipeline stage functions, the five timed deques and the switch-hold arrays are sealed inside.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="col">
+    <h3>Where polymorphism is deliberately absent</h3>
+    <p>Worth noticing, because it is also a design choice: <span class="mono">ChannelPipeline</span>,
+    <span class="mono">BufferState</span> and <span class="mono">VirtualChannel</span> have <em>no</em> virtual
+    functions at all. They are on the per-cycle hot path and are never substituted, so they pay no vtable cost.
+    Polymorphism is spent only where a swap is actually plausible — the policy objects.</p>
+  </div>
+</section>
+
+<section>
+  <h2>One thing to clean up</h2>
+  <div class="note">
+    <h3>Two different classes are both named Core::Network::Allocator</h3>
+    <p>There is a second, older <span class="mono">Allocator</span> in
+    <span class="mono">Core/Network/allocators.h</span> — a single concrete class with a dense request table, no
+    virtuals, and a two-argument <span class="mono">RemoveRequest</span>. The live one is
+    <span class="mono">Core/Network/allocators/allocator.hpp</span>, the abstract base in every diagram above.</p>
+    <p>Nothing includes the old header today, so it compiles fine — but both define the same fully-qualified name
+    differently, which is a one-definition-rule violation waiting for whoever includes both. The design docs
+    (<span class="mono">Network.md</span>, <span class="mono">Flit_Lifecycle.md</span>,
+    <span class="mono">Call_Tree_Appendix.md</span>) still point readers at the stale path. Deleting
+    <span class="mono">allocators.h</span> and repointing those references would remove the trap.</p>
+  </div>
+</section>
+
+<hr class="end">
+<p class="colophon">Sources: Core/Network/{channel_pipeline,chi_router,routing_algo,virtual_channel}.h/.cpp ·
+Core/Network/allocators/ · Core/Network/arbiters/ · branch chandan/feature</p>
+
+</div>
+
+</body>
+</html>
