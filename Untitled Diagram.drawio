@@ -1,0 +1,395 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="GIDWAQY58qB-UWcvExQM">
+    <mxGraphModel dx="8088" dy="5344" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="html=1;whiteSpace=wrap;text;align=left;fontSize=23;fontStyle=1;" value="Network on Chip  /  Simulation class diagram" vertex="1">
+          <mxGeometry height="40" width="620" x="20" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="SimulationLoop" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="SimulationLoop" vertex="1">
+          <mxGeometry height="122" width="380" x="490" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SimulationLoopFields" parent="SimulationLoop" style="html=1;fontSize=16;align=left;spacingLeft=9;connectable=0;" value="- cycle_ : uint64_t" vertex="1">
+          <mxGeometry height="32" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="SimulationLoopMethods" parent="SimulationLoop" style="html=1;fontSize=16;strokeColor=#4176ac;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ Step()&lt;br&gt;+ Run()" vertex="1">
+          <mxGeometry height="54" width="380" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="NoC" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="NoC" vertex="1">
+          <mxGeometry height="122" width="380" x="490" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="NoCFields" parent="NoC" style="html=1;fontSize=16;strokeColor=#4176ac;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="- routing_ : unique_ptr&amp;lt;IRoutingAlgo&amp;gt;&lt;br&gt;- fabric_ : Fabric" vertex="1">
+          <mxGeometry height="54" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="NoCMethods" parent="NoC" style="html=1;fontSize=16;strokeColor=#4176ac;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ TickFabric(cycle)" vertex="1">
+          <mxGeometry height="32" width="380" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Fabric" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="Fabric" vertex="1">
+          <mxGeometry height="166" width="380" x="490" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="FabricFields" parent="Fabric" style="html=1;fontSize=16;strokeColor=#4176ac;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="- topology_ : unique_ptr&amp;lt;ITopology&amp;gt;&lt;br&gt;- routers_ : vector&amp;lt;Router&amp;gt;&lt;br&gt;- links_ : vector&amp;lt;Link&amp;gt;" vertex="1">
+          <mxGeometry height="76" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="FabricMethods" parent="Fabric" style="html=1;fontSize=16;strokeColor=#4176ac;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ Evaluate(cycle)&lt;br&gt;+ Update(cycle)" vertex="1">
+          <mxGeometry height="54" width="380" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="ITopology" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=3;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="ITopology" vertex="1">
+          <mxGeometry height="122" width="380" x="970" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="ITopologyFields" parent="ITopology" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ITopologyMethods" parent="ITopology" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="&lt;i&gt;+ HasNeighbour(router, direction)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ NeighbourInDirection(router, direction)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="54" width="380" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="MeshTopology" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="MeshTopology" vertex="1">
+          <mxGeometry height="100" width="380" x="1440" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="MeshTopologyFields" parent="MeshTopology" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="MeshTopologyMethods" parent="MeshTopology" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="IRoutingAlgo" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=3;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="IRoutingAlgo" vertex="1">
+          <mxGeometry height="100" width="380" x="20" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="IRoutingAlgoFields" parent="IRoutingAlgo" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="IRoutingAlgoMethods" parent="IRoutingAlgo" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="&lt;i&gt;+ compute_route(flit, view)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="MeshXYRoutingAlgo" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="MeshXYRoutingAlgo" vertex="1">
+          <mxGeometry height="100" width="380" x="20" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="MeshXYRoutingAlgoFields" parent="MeshXYRoutingAlgo" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="MeshXYRoutingAlgoMethods" parent="MeshXYRoutingAlgo" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="Router" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="Router" vertex="1">
+          <mxGeometry height="210" width="380" x="490" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="RouterFields" parent="Router" style="html=1;fontSize=16;strokeColor=#4176ac;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="- view_ : RouterView&lt;br&gt;- layout_ : RouterLayout&lt;br&gt;- ports_ : vector&amp;lt;Port&amp;gt;&lt;br&gt;- pipelines_ : ChannelPipeline[4]" vertex="1">
+          <mxGeometry height="98" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="RouterMethods" parent="Router" style="html=1;fontSize=16;strokeColor=#4176ac;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ Evaluate(cycle)&lt;br&gt;+ Update(cycle)&lt;br&gt;+ port(index)" vertex="1">
+          <mxGeometry height="76" width="380" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="ChannelPipeline" parent="1" style="html=1;fontSize=16;strokeColor=#258471;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#e0f6f0;" value="ChannelPipeline" vertex="1">
+          <mxGeometry height="276" width="380" x="20" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="ChannelPipelineFields" parent="ChannelPipeline" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="- channel_ : CHIFlitType&lt;br&gt;- router_ : Router reference&lt;br&gt;- routing_ : IRoutingAlgo reference&lt;br&gt;- pending_ : CyclePlan" vertex="1">
+          <mxGeometry height="98" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ChannelPipelineMethods" parent="ChannelPipeline" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ Evaluate(cycle)&lt;br&gt;+ Update(cycle)&lt;br&gt;- evaluateRoute(input)&lt;br&gt;- evaluateArbiter(output)&lt;br&gt;- evaluateSend(output)&lt;br&gt;- evaluateCredits(input)" vertex="1">
+          <mxGeometry height="142" width="380" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="CyclePlan" parent="1" style="html=1;fontSize=16;strokeColor=#258471;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#e0f6f0;" value="CyclePlan" vertex="1">
+          <mxGeometry height="144" width="380" x="20" y="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="CyclePlanFields" parent="CyclePlan" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ rxPlans&lt;br&gt;+ txPlans&lt;br&gt;+ readyRequests" vertex="1">
+          <mxGeometry height="76" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="CyclePlanMethods" parent="CyclePlan" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ clear()" vertex="1">
+          <mxGeometry height="32" width="380" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="Port" parent="1" style="html=1;fontSize=16;strokeColor=#4176ac;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#eaf3ff;" value="Port" vertex="1">
+          <mxGeometry height="210" width="380" x="490" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="PortFields" parent="Port" style="html=1;fontSize=16;strokeColor=#4176ac;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="- role_ : PortRole&lt;br&gt;- rx_ : RxUnit[4]&lt;br&gt;- tx_ : TxUnit[4]&lt;br&gt;- link_ : Link pointer" vertex="1">
+          <mxGeometry height="98" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="PortMethods" parent="Port" style="html=1;fontSize=16;strokeColor=#4176ac;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ rx(channel)&lt;br&gt;+ tx(channel)&lt;br&gt;+ attach(link, peer)" vertex="1">
+          <mxGeometry height="76" width="380" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Link" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="Link" vertex="1">
+          <mxGeometry height="144" width="380" x="970" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="LinkFields" parent="Link" style="html=1;fontSize=16;strokeColor=#b97a24;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="- endpoints_ : Port*[2]&lt;br&gt;- directions_ : LinkDirection[2]" vertex="1">
+          <mxGeometry height="54" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="LinkMethods" parent="Link" style="html=1;fontSize=16;strokeColor=#b97a24;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ evaluateSignals(cycle)&lt;br&gt;+ commit(cycle)" vertex="1">
+          <mxGeometry height="54" width="380" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="LinkDirection" parent="1" style="html=1;fontSize=16;strokeColor=#b97a24;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#fff2db;" value="LinkDirection" vertex="1">
+          <mxGeometry height="122" width="380" x="1440" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="LinkDirectionFields" parent="LinkDirection" style="html=1;fontSize=16;strokeColor=#b97a24;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ rdyto_rcv_crds : bool&lt;br&gt;+ channels : Channel[4]" vertex="1">
+          <mxGeometry height="54" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="LinkDirectionMethods" parent="LinkDirection" style="html=1;fontSize=16;strokeColor=#b97a24;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Channel" parent="1" style="html=1;fontSize=16;strokeColor=#b97a24;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#fff2db;" value="Channel" vertex="1">
+          <mxGeometry height="144" width="380" x="1440" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="ChannelFields" parent="Channel" style="html=1;fontSize=16;strokeColor=#b97a24;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ forwardStages : FlitRegister[]" vertex="1">
+          <mxGeometry height="32" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ChannelMethods" parent="Channel" style="html=1;fontSize=16;strokeColor=#b97a24;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ output()&lt;br&gt;+ stageSend(flit)&lt;br&gt;+ commit()" vertex="1">
+          <mxGeometry height="76" width="380" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="RxUnit" parent="1" style="html=1;fontSize=16;strokeColor=#258471;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#e0f6f0;" value="RxUnit" vertex="1">
+          <mxGeometry height="188" width="380" x="490" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="RxUnitFields" parent="RxUnit" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ entry : Fifo&lt;br&gt;+ destinations : vector&amp;lt;Fifo&amp;gt;&lt;br&gt;+ transfer : TransferRegister&lt;br&gt;+ dcc : int&lt;br&gt;+ lcrdv : bool" vertex="1">
+          <mxGeometry height="120" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="RxUnitMethods" parent="RxUnit" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="TxUnit" parent="1" style="html=1;fontSize=16;strokeColor=#258471;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#e0f6f0;" value="TxUnit" vertex="1">
+          <mxGeometry height="166" width="380" x="970" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="TxUnitFields" parent="TxUnit" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ exit : Fifo&lt;br&gt;+ winner : FlitRegister&lt;br&gt;+ ucc : int&lt;br&gt;+ arbiter : IOutputArbiter" vertex="1">
+          <mxGeometry height="98" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="TxUnitMethods" parent="TxUnit" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="TransferRegister" parent="1" style="html=1;fontSize=16;strokeColor=#258471;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#e0f6f0;" value="TransferRegister" vertex="1">
+          <mxGeometry height="144" width="380" x="20" y="1610" as="geometry" />
+        </mxCell>
+        <mxCell id="TransferRegisterFields" parent="TransferRegister" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ flit : FlitPtr&lt;br&gt;+ outPort : int&lt;br&gt;+ valid : bool" vertex="1">
+          <mxGeometry height="76" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="TransferRegisterMethods" parent="TransferRegister" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="Fifo" parent="1" style="html=1;fontSize=16;strokeColor=#258471;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#e0f6f0;" value="Fifo" vertex="1">
+          <mxGeometry height="254" width="380" x="490" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="FifoFields" parent="Fifo" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="- slots_ : vector&amp;lt;FlitPtr&amp;gt;&lt;br&gt;- depth_ : size_t&lt;br&gt;- rd_ : size_t&lt;br&gt;- wr_ : size_t" vertex="1">
+          <mxGeometry height="98" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="FifoMethods" parent="Fifo" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ front()&lt;br&gt;+ count()&lt;br&gt;+ empty()&lt;br&gt;+ full()&lt;br&gt;+ commit(push, pop, flit)" vertex="1">
+          <mxGeometry height="120" width="380" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="FlitRegister" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="FlitRegister" vertex="1">
+          <mxGeometry height="122" width="380" x="1440" y="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="FlitRegisterFields" parent="FlitRegister" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ flit : FlitPtr&lt;br&gt;+ valid : bool" vertex="1">
+          <mxGeometry height="54" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="FlitRegisterMethods" parent="FlitRegister" style="html=1;fontSize=16;strokeColor=#258471;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="IOutputArbiter" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=3;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="IOutputArbiter" vertex="1">
+          <mxGeometry height="122" width="380" x="970" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="IOutputArbiterFields" parent="IOutputArbiter" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="" vertex="1">
+          <mxGeometry height="32" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="IOutputArbiterMethods" parent="IOutputArbiter" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="&lt;i&gt;+ choose(heads)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ commitGrant(candidate)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="54" width="380" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="QoSRoundRobinArbiter" parent="1" style="html=1;fontSize=16;strokeColor=#005700;swimlane;startSize=36;align=center;fontStyle=1;collapsible=0;fillColor=#008a00;fontColor=#ffffff;" value="QoSRoundRobinArbiter" vertex="1">
+          <mxGeometry height="122" width="380" x="1440" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="QoSRoundRobinArbiterFields" parent="QoSRoundRobinArbiter" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="- rr_ptr : int[16]" vertex="1">
+          <mxGeometry height="32" width="380" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="QoSRoundRobinArbiterMethods" parent="QoSRoundRobinArbiter" style="html=1;fontSize=16;strokeColor=#8060ba;align=left;spacingLeft=9;fillColor=#ffffff;connectable=0;" value="+ choose(heads)&lt;br&gt;+ commitGrant(candidate)" vertex="1">
+          <mxGeometry height="54" width="380" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="SimulationLoop" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;endArrow=open;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="NoC" value="borrows">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="NoC" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Fabric" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="NoC" style="exitX=0;exitY=0.4;entryX=1;entryY=0.4;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="IRoutingAlgo" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="279" />
+              <mxPoint x="445" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="Fabric" style="exitX=1;exitY=0.35;entryX=0;entryY=0.5;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="ITopology" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="468" />
+              <mxPoint x="920" y="471" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="Fabric" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Router" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="Fabric" style="exitX=0.86;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Link" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="817" y="613" />
+              <mxPoint x="1160" y="613" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Router" style="exitX=0;exitY=0.78;entryX=0.83;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="ChannelPipeline" value="4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="335" y="814" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="Router" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Port" value="4..6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="Router" style="exitX=0;exitY=0.18;entryX=0.8;entryY=1;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;endArrow=open;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="IRoutingAlgo" value="borrows">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="324" y="688" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="ChannelPipeline" style="exitX=0.55;exitY=0;entryX=0;entryY=0.5;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;endArrow=open;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Router" value="borrows">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="229" y="755" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="ChannelPipeline" style="exitX=0.2;exitY=0;entryX=0.2;entryY=1;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;endArrow=open;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="IRoutingAlgo" value="borrows">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="ChannelPipeline" style="exitX=0.22;exitY=1;entryX=0.22;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="CyclePlan" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="ChannelPipeline" style="exitX=1;exitY=0.83;entryX=0;entryY=0.3;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;dashed=1;endArrow=open;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="RxUnit" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="1169" />
+              <mxPoint x="445" y="1376" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="ChannelPipeline" style="exitX=0.8;exitY=1;entryX=0.22;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;dashed=1;endArrow=open;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="TxUnit" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="324" y="1268" />
+              <mxPoint x="1054" y="1268" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="Port" style="exitX=0.45;exitY=1;entryX=0.45;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="RxUnit" value="4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="Port" style="exitX=1;exitY=0.85;entryX=0.75;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="TxUnit" value="4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1255" y="1129" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="RxUnit" style="exitX=0.24;exitY=1;entryX=0.24;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Fifo" value="entry · 1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="RxUnit" style="exitX=0.71;exitY=1;entryX=0.71;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Fifo" value="destinations · 3..5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="RxUnit" style="exitX=0;exitY=0.8;entryX=1;entryY=0.5;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="TransferRegister" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="1470" />
+              <mxPoint x="445" y="1682" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="TxUnit" style="exitX=0.2;exitY=1;entryX=1;entryY=0.5;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Fifo" value="exit · 1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1046" y="1553" />
+              <mxPoint x="920" y="1553" />
+              <mxPoint x="920" y="1747" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="TxUnit" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="FlitRegister" value="winner">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1395" y="1403" />
+              <mxPoint x="1395" y="1401" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="TxUnit" style="exitX=0.65;exitY=1;entryX=0.65;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="IOutputArbiter" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="MeshXYRoutingAlgo" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;endArrow=block;endFill=0;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="IRoutingAlgo" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="QoSRoundRobinArbiter" style="exitX=0;exitY=0.5;entryX=1;entryY=0.5;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;endArrow=block;endFill=0;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="IOutputArbiter" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="MeshTopology" style="exitX=0;exitY=0.5;entryX=1;entryY=0.5;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;endArrow=block;endFill=0;defaultLabelBackgroundColor=page;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="ITopology" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1395" y="490" />
+              <mxPoint x="1395" y="471" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="Link" style="exitX=0.75;exitY=1;entryX=1;entryY=0.52;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;endArrow=open;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Port" value="endpoints · 2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1255" y="1059" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="Link" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="LinkDirection" value="2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1395" y="757" />
+              <mxPoint x="1395" y="761" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e27" edge="1" parent="1" source="LinkDirection" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Channel" value="4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e28" edge="1" parent="1" source="Channel" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;startArrow=diamond;startFill=1;endArrow=none;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="FlitRegister" value="forwardStages · 0..*">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e29" edge="1" parent="1" source="Port" style="exitX=1;exitY=0.17;entryX=0.22;entryY=1;startSize=10;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=1.5;labelBackgroundColor=default;fontSize=14;endArrow=open;defaultLabelBackgroundColor=page;labelPlacement=auto;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;" target="Link" value="connected">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1054" y="986" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
